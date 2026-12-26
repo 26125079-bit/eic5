@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nạp Kim Cương Free Fire Uy Tín - Tự Động VietQR 24/7</title>
+    <!-- Font Be Vietnam Pro tối ưu dấu tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js cho biểu đồ doanh thu Admin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- qrcodejs fallback nội bộ khi ảnh VietQR chưa tải được hoặc Demo -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        bgDeep: '#090D16',
+                        bgSlate: '#0F172A',
+                        cardDark: '#141C2E',
+                        cardBorder: '#1E293B',
+                        ffOrange: '#FF5722',
+                        ffAmber: '#F97316',
+                        diamondCyan: '#06B6D4',
+                        diamondSky: '#38BDF8',
+                        trustGreen: '#10B981',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090D16;
+            color: #F1F5F9;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(255, 87, 34, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+        /* Thanh chạy thông báo mượt mà */
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(20, 28, 46, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .product-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover:not(.disabled) {
+            transform: translateY(-2px);
+            border-color: rgba(255, 87, 34, 0.5);
+            box-shadow: 0 10px 25px -5px rgba(255, 87, 34, 0.15);
+        }
+        .product-card.selected {
+            border-color: #FF5722 !important;
+            background: linear-gradient(145deg, rgba(255, 87, 34, 0.16), rgba(20, 28, 46, 0.95));
+            box-shadow: 0 0 0 1px #FF5722, 0 12px 28px -8px rgba(255, 87, 34, 0.35);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #090D16; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        /* Hide scrollbar for tabs */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-ffOrange/30 selection:text-white">
+
+    <!-- Top Announcement Marquee -->
+    <div id="top-marquee-bar" class="bg-gradient-to-r from-orange-600/20 via-amber-500/20 to-cyan-500/20 border-b border-white/10 text-xs sm:text-sm py-1.5 overflow-hidden relative z-40">
+        <div class="animate-marquee text-amber-300 font-medium px-4" id="marquee-text">
+            🔥 Chào mừng bạn đến với cổng nạp Kim Cương Free Fire tự động 24/7 — Chỉ cần UID, không hỏi mật khẩu — Hỗ trợ VietQR tự động điền tiền & nội dung siêu nhanh!
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-30 glass-card border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <button onclick="switchMainView('shop')" class="flex items-center gap-2.5 text-left group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ffOrange to-ffAmber flex items-center justify-center shadow-lg shadow-orange-500/25 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-gem text-white text-lg"></i>
+                </div>
+                <div class="leading-tight">
+                    <div id="nav-shop-name" class="font-extrabold text-base sm:text-lg tracking-tight text-white">FF DIAMOND PRO</div>
+                    <div id="nav-shop-slogan" class="text-[10px] sm:text-xs text-diamondSky font-medium">Nạp nhanh • Minh bạch • 24/7</div>
+                </div>
+            </button>
+
+            <!-- Desktop Navigation Tabs -->
+            <nav class="hidden md:flex items-center gap-1 bg-bgSlate/80 p-1 rounded-xl border border-white/5">
+                <button data-nav="shop" onclick="switchMainView('shop')" class="nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                    <i class="fa-solid fa-bolt"></i> Nạp Kim Cương
+                </button>
+                <button data-nav="lookup" onclick="switchMainView('lookup')" class="nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass"></i> Tra cứu đơn
+                </button>
+                <button data-nav="faq" onclick="switchMainView('faq')" class="nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question"></i> Bảng giá & FAQ
+                </button>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2">
+                <button id="btn-open-admin" onclick="switchMainView('admin')" class="px-3 py-2 rounded-xl bg-cardDark hover:bg-slate-800 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-shield-halved text-diamondSky"></i>
+                    <span class="hidden sm:inline">Quản trị</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Bar -->
+        <div class="md:hidden border-t border-white/5 px-2 py-1.5 flex items-center justify-around bg-bgDeep/90">
+            <button data-nav="shop" onclick="switchMainView('shop')" class="nav-tab-btn-m flex-1 py-1.5 rounded-lg text-xs font-semibold flex flex-col items-center gap-1">
+                <i class="fa-solid fa-bolt"></i> Nạp KC
+            </button>
+            <button data-nav="lookup" onclick="switchMainView('lookup')" class="nav-tab-btn-m flex-1 py-1.5 rounded-lg text-xs font-semibold flex flex-col items-center gap-1">
+                <i class="fa-solid fa-magnifying-glass"></i> Tra cứu
+            </button>
+            <button data-nav="faq" onclick="switchMainView('faq')" class="nav-tab-btn-m flex-1 py-1.5 rounded-lg text-xs font-semibold flex flex-col items-center gap-1">
+                <i class="fa-solid fa-circle-question"></i> Bảng giá
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-12">
+
+        <!-- Maintenance Banner (Shown when maintenance mode is ON) -->
+        <div id="maintenance-banner" class="hidden mb-6 p-4 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-200 flex items-start gap-3">
+            <i class="fa-solid fa-triangle-exclamation text-amber-400 text-xl mt-0.5"></i>
+            <div>
+                <h3 class="font-bold text-amber-300">Hệ thống đang bảo trì nâng cấp</h3>
+                <p id="maintenance-text" class="text-sm text-amber-100/90 mt-0.5">Cửa hàng tạm ngưng nhận đơn mới để bảo trì cổng nạp. Vui lòng quay lại sau ít phút hoặc liên hệ Zalo hỗ trợ.</p>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 1: SHOP (NẠP KIM CƯƠNG) ==================== -->
+        <section id="view-shop" class="space-y-6">
+            <!-- Hero Section -->
+            <div class="rounded-3xl glass-card p-5 sm:p-8 relative overflow-hidden border border-white/10">
+                <div class="absolute -right-10 -top-10 w-64 h-64 bg-ffOrange/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-10 -bottom-10 w-64 h-64 bg-diamondCyan/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-trustGreen/15 border border-trustGreen/30 text-trustGreen text-xs font-bold mb-3">
+                            <span class="w-2 h-2 rounded-full bg-trustGreen animate-pulse"></span>
+                            Hệ thống đang hoạt động bình thường
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                            Nạp Kim Cương <span class="text-transparent bg-clip-text bg-gradient-to-r from-ffOrange to-amber-400">Free Fire</span> Siêu Tốc
+                        </h1>
+                        <p class="mt-2 text-sm sm:text-base text-slate-300">
+                            Giá tốt chuẩn thị trường 2026 • Minh bạch từng đồng • Quét mã <strong class="text-white">VietQR</strong> tự động điền số tiền và nội dung chính xác tuyệt đối.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5 sm:gap-3 shrink-0 lg:w-[420px]">
+                        <div class="p-3 rounded-2xl bg-bgSlate/80 border border-white/5 flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-trustGreen/15 text-trustGreen flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-check fa-shield-halved"></i></div>
+                            <span class="text-xs font-semibold text-slate-200 leading-snug">Chỉ cần UID - Không hỏi mật khẩu</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-bgSlate/80 border border-white/5 flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-diamondCyan/15 text-diamondSky flex items-center justify-center shrink-0"><i class="fa-solid fa-qrcode"></i></div>
+                            <span class="text-xs font-semibold text-slate-200 leading-snug">VietQR tự điền tiền & nội dung</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-bgSlate/80 border border-white/5 flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-ffOrange/15 text-ffOrange flex items-center justify-center shrink-0"><i class="fa-solid fa-bolt"></i></div>
+                            <span class="text-xs font-semibold text-slate-200 leading-snug" id="hero-delivery-badge">Giao nhanh 1–5 phút</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-bgSlate/80 border border-white/5 flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-rotate-left"></i></div>
+                            <span class="text-xs font-semibold text-slate-200 leading-snug">Hoàn tiền 100% nếu lỗi đơn</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Step Order Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Column: Steps 1, 2, 3 -->
+                <div class="lg:col-span-8 space-y-6">
+
+                    <!-- BƯỚC 1: THÔNG TIN TÀI KHOẢN GAME -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 border border-white/10">
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-xl bg-ffOrange text-white font-extrabold flex items-center justify-center shadow-lg shadow-orange-500/30">1</span>
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-bold text-white">Nhập thông tin tài khoản game</h2>
+                                    <p class="text-xs text-slate-400">Kiểm tra kỹ UID trước khi tạo đơn</p>
+                                </div>
+                            </div>
+                            <button onclick="openUidHelpModal()" class="text-xs font-semibold text-diamondSky hover:text-cyan-300 bg-diamondCyan/10 hover:bg-diamondCyan/20 border border-diamondCyan/30 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                                <i class="fa-regular fa-circle-question"></i> Cách lấy UID?
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="sm:col-span-2">
+                                <label for="input-uid" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                                    UID Free Fire <span class="text-ffOrange">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input type="text" id="input-uid" inputmode="numeric" maxlength="12" placeholder="Ví dụ: 1234567890"
+                                        class="w-full bg-bgSlate border border-slate-700 focus:border-ffOrange focus:ring-2 focus:ring-ffOrange/20 rounded-xl px-4 py-3 text-white font-bold tracking-wider placeholder:text-slate-500 placeholder:font-normal outline-none transition">
+                                    <span id="uid-status-icon" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hidden">
+                                        <i class="fa-solid fa-circle-check text-trustGreen"></i>
+                                    </span>
+                                </div>
+                                <p id="uid-error" class="hidden text-xs text-rose-400 mt-1.5 font-medium"><i class="fa-solid fa-circle-exclamation mr-1"></i>UID phải là dãy số từ 8 đến 12 chữ số.</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Phiên bản game</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" data-game-ver="Free Fire" onclick="setGameVersion('Free Fire')" class="game-ver-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition">Free Fire</button>
+                                    <button type="button" data-game-ver="Free Fire MAX" onclick="setGameVersion('Free Fire MAX')" class="game-ver-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition">Free Fire MAX</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="input-server" class="block text-xs font-semibold text-slate-300 mb-1.5">Máy chủ (Server)</label>
+                                <select id="input-server" class="w-full bg-bgSlate border border-slate-700 focus:border-ffOrange rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white outline-none">
+                                    <option value="Việt Nam (VN)">Việt Nam (VN) - Mặc định</option>
+                                    <option value="Quốc tế / Khác">Quốc tế / Khác</option>
+                                </select>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label for="input-contact" class="block text-xs font-semibold text-slate-300 mb-1.5">Số điện thoại / Zalo liên hệ <span class="text-slate-500 font-normal">(Tùy chọn - để shop báo khi cần)</span></label>
+                                <input type="text" id="input-contact" placeholder="Ví dụ: 09xx.xxx.xxx"
+                                    class="w-full bg-bgSlate border border-slate-700 focus:border-ffOrange rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none transition">
+                            </div>
+                        </div>
+
+                        <div class="mt-4 p-3 rounded-2xl bg-trustGreen/10 border border-trustGreen/25 flex items-start gap-2.5 text-xs text-emerald-200">
+                            <i class="fa-solid fa-lock text-trustGreen mt-0.5 text-sm shrink-0"></i>
+                            <span><strong>Cam kết bảo mật:</strong> Shop tuyệt đối không bao giờ yêu cầu mật khẩu hay thông tin đăng nhập Facebook / Google / VK của bạn.</span>
+                        </div>
+                    </div>
+
+                    <!-- BƯỚC 2: CHỌN GÓI KIM CƯƠNG / THẺ HỘI VIÊN -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 border border-white/10">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-xl bg-ffOrange text-white font-extrabold flex items-center justify-center shadow-lg shadow-orange-500/30">2</span>
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-bold text-white">Chọn gói Kim Cương / Thẻ</h2>
+                                    <p class="text-xs text-slate-400">Giá đã bao gồm ưu đãi, không phụ phí ẩn</p>
+                                </div>
+                            </div>
+                            <div class="relative w-full sm:w-56">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                                <input type="text" id="product-search" oninput="renderShopProducts()" placeholder="Tìm nhanh gói nạp..."
+                                    class="w-full bg-bgSlate border border-slate-700 focus:border-diamondSky rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder:text-slate-500 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Category Tabs -->
+                        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-4" id="category-tabs">
+                            <!-- Rendered by JS -->
+                        </div>
+
+                        <!-- Products Grid -->
+                        <div id="shop-products-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- BƯỚC 3: PHƯƠNG THỨC THANH TOÁN -->
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 border border-white/10">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="w-8 h-8 rounded-xl bg-ffOrange text-white font-extrabold flex items-center justify-center shadow-lg shadow-orange-500/30">3</span>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-white">Chọn phương thức thanh toán</h2>
+                                <p class="text-xs text-slate-400">Hỗ trợ mọi ngân hàng tại Việt Nam 24/7</p>
+                            </div>
+                        </div>
+                        <div id="payment-methods-list" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Sticky Order Summary -->
+                <div class="lg:col-span-4 lg:sticky lg:top-24">
+                    <div class="glass-card rounded-3xl p-5 sm:p-6 border border-white/10 shadow-2xl">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2 pb-3 border-b border-white/10">
+                            <i class="fa-solid fa-receipt text-ffOrange"></i> Tóm tắt đơn hàng
+                        </h3>
+                        <div class="space-y-3 py-4 text-sm">
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-400">UID nhận:</span>
+                                <span id="sum-uid" class="font-bold text-white tracking-wider">—</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-400">Phiên bản / Server:</span>
+                                <span id="sum-ver-server" class="font-medium text-slate-200 text-right">Free Fire • VN</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-400">Gói đã chọn:</span>
+                                <span id="sum-package" class="font-bold text-diamondSky text-right">Chưa chọn gói</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-400">Phương thức:</span>
+                                <span id="sum-method" class="font-medium text-slate-200 text-right">VietQR</span>
+                            </div>
+                            <div id="sum-savings-row" class="hidden flex justify-between gap-2 text-trustGreen bg-trustGreen/10 px-3 py-2 rounded-xl text-xs font-semibold">
+                                <span>Bạn tiết kiệm được:</span>
+                                <span id="sum-savings">0đ</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 space-y-4">
+                            <div class="flex items-end justify-between">
+                                <span class="text-sm text-slate-300 font-medium">Tổng thanh toán</span>
+                                <div class="text-right">
+                                    <div id="sum-orig-price" class="text-xs text-slate-500 line-through hidden">0đ</div>
+                                    <div id="sum-total-price" class="text-2xl font-extrabold text-ffOrange">0đ</div>
+                                </div>
+                            </div>
+                            <button id="btn-create-order" onclick="handleCreateOrder()"
+                                class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-ffOrange to-ffAmber hover:from-orange-500 hover:to-amber-500 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-orange-500/30 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-bolt"></i> Tạo đơn & Thanh toán ngay
+                            </button>
+                            <p class="text-[11px] text-center text-slate-400">
+                                Bằng việc đặt đơn, bạn đồng ý với <button onclick="switchMainView('faq')" class="underline text-slate-300 hover:text-white">điều khoản minh bạch</button> của shop.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: TRA CỨU ĐƠN HÀNG ==================== -->
+        <section id="view-lookup" class="hidden space-y-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 max-w-4xl mx-auto">
+                <div class="text-center max-w-xl mx-auto mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Tra cứu tiến độ đơn hàng</h2>
+                    <p class="text-sm text-slate-400 mt-1.5">Nhập mã đơn hàng (VD: <span class="text-diamondSky font-mono">FF123456</span>) hoặc UID Free Fire để kiểm tra trạng thái thực tế.</p>
+                </div>
+
+                <form onsubmit="handleLookupSubmit(event)" class="flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto">
+                    <input type="text" id="lookup-input" placeholder="Nhập Mã đơn (FF...) hoặc UID game..."
+                        class="flex-1 bg-bgSlate border border-slate-700 focus:border-diamondSky rounded-2xl px-4 py-3 text-white font-semibold placeholder:font-normal placeholder:text-slate-500 outline-none">
+                    <button type="submit" class="px-6 py-3 rounded-2xl bg-diamondCyan hover:bg-cyan-400 text-bgDeep font-extrabold text-sm transition flex items-center justify-center gap-2 shrink-0">
+                        <i class="fa-solid fa-magnifying-glass"></i> Tra cứu ngay
+                    </button>
+                </form>
+
+                <div id="lookup-results" class="mt-6 space-y-4">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Giao dịch hoàn thành gần đây -->
+            <div class="glass-card rounded-3xl p-6 border border-white/10 max-w-4xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-trustGreen"></i> Giao dịch hoàn thành gần đây
+                    </h3>
+                    <span class="text-[11px] text-slate-400 bg-bgSlate px-2.5 py-1 rounded-full border border-white/5">UID đã ẩn bảo mật</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="text-slate-400 border-b border-white/10">
+                            <tr>
+                                <th class="py-2.5 pr-4">Mã đơn</th>
+                                <th class="py-2.5 pr-4">UID</th>
+                                <th class="py-2.5 pr-4">Gói nạp</th>
+                                <th class="py-2.5 pr-4">Số tiền</th>
+                                <th class="py-2.5 text-right">Hoàn thành lúc</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-completed-tbody" class="divide-y divide-white/5">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: BẢNG GIÁ & FAQ ==================== -->
+        <section id="view-faq" class="hidden space-y-6 max-w-5xl mx-auto">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+                <h2 class="text-2xl font-extrabold text-white mb-2">Bảng giá tham khảo & So sánh minh bạch</h2>
+                <p class="text-sm text-slate-400 mb-5">Mức tiết kiệm được tính tự động dựa trên giá gốc niêm yết tham khảo trên thị trường.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-bgSlate/80 text-slate-300 border-b border-white/10">
+                            <tr>
+                                <th class="py-3 px-4 rounded-tl-xl">Tên gói</th>
+                                <th class="py-3 px-4">Danh mục</th>
+                                <th class="py-3 px-4">Giá tham khảo</th>
+                                <th class="py-3 px-4">Giá tại Shop</th>
+                                <th class="py-3 px-4 rounded-tr-xl text-right">Tiết kiệm</th>
+                            </tr>
+                        </thead>
+                        <tbody id="price-compare-tbody" class="divide-y divide-white/5">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Transparency Disclaimer -->
+            <div class="p-5 rounded-3xl bg-sky-500/10 border border-sky-500/30 flex items-start gap-3">
+                <i class="fa-solid fa-circle-info text-diamondSky text-xl mt-0.5"></i>
+                <div class="text-sm text-sky-100/90 space-y-1">
+                    <h3 class="font-bold text-white">Tuyên bố minh bạch</h3>
+                    <p>Website này là đơn vị dịch vụ nạp game trung gian độc lập, hỗ trợ người chơi nạp nhanh qua VietQR và chuyển khoản ngân hàng. Chúng tôi <strong>KHÔNG</strong> phải cổng <span class="underline">napthe.vn</span> chính thức của Garena. Mọi gói Kim Cương thưởng lần đầu (X2) phụ thuộc vào điều kiện tài khoản trong game của bạn.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-5">Câu hỏi thường gặp (FAQ)</h2>
+                <div class="space-y-3" id="faq-accordion">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: ADMIN DASHBOARD ==================== -->
+        <section id="view-admin" class="hidden">
+            <!-- Admin Auth Gate -->
+            <div id="admin-auth-gate" class="max-w-md mx-auto glass-card rounded-3xl p-6 sm:p-8 border border-white/10 my-8">
+                <div class="text-center mb-6">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-diamondCyan to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 mb-3">
+                        <i class="fa-solid fa-user-shield text-white text-2xl"></i>
+                    </div>
+                    <h2 id="admin-auth-title" class="text-xl font-extrabold text-white">Đăng nhập Quản trị</h2>
+                    <p id="admin-auth-subtitle" class="text-xs text-slate-400 mt-1">Dành riêng cho chủ cửa hàng điều chỉnh giá & duyệt đơn.</p>
+                </div>
+
+                <!-- First-time Setup Form -->
+                <form id="admin-setup-form" onsubmit="handleAdminSetup(event)" class="hidden space-y-4">
+                    <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200">
+                        Lần đầu chạy hệ thống! Hãy tạo tài khoản và mật khẩu Admin của riêng bạn.
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Tên đăng nhập / Email Admin</label>
+                        <input type="text" id="setup-admin-user" required placeholder="admin@shopff.vn" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-diamondSky">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Mật khẩu quản trị (tối thiểu 6 ký tự)</label>
+                        <input type="password" id="setup-admin-pass" required minlength="6" placeholder="••••••••" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-diamondSky">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-trustGreen hover:bg-emerald-500 text-bgDeep font-extrabold text-sm transition">
+                        Khởi tạo & Vào Dashboard
+                    </button>
+                </form>
+
+                <!-- Login Form -->
+                <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="hidden space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Tên đăng nhập / Email</label>
+                        <input type="text" id="login-admin-user" required class="w-full bg-bgSlate border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-diamondSky">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Mật khẩu</label>
+                        <input type="password" id="login-admin-pass" required class="w-full bg-bgSlate border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-diamondSky">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-diamondCyan hover:bg-cyan-400 text-bgDeep font-extrabold text-sm transition">
+                        Đăng nhập Quản trị
+                    </button>
+                </form>
+
+                <button onclick="switchMainView('shop')" class="w-full mt-4 py-2 text-xs font-semibold text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Quay lại trang bán hàng
+                </button>
+            </div>
+
+            <!-- Admin Main Dashboard -->
+            <div id="admin-dashboard" class="hidden space-y-6">
+                <!-- Admin Top Bar -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card p-4 sm:p-5 rounded-3xl border border-white/10">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-gauge-high text-diamondSky"></i> Trung tâm Quản trị Shop
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            Đang đăng nhập: <span id="admin-logged-user" class="text-diamondSky font-semibold">admin</span> •
+                            Lưu trữ: <span id="admin-storage-mode" class="text-trustGreen font-semibold">Local Fallback + Realtime</span>
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="switchMainView('shop')" class="px-3.5 py-2 rounded-xl bg-bgSlate hover:bg-slate-800 border border-white/10 text-xs font-semibold text-slate-200">
+                            <i class="fa-solid fa-store mr-1"></i> Xem trang khách
+                        </button>
+                        <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300">
+                            <i class="fa-solid fa-right-from-bracket mr-1"></i> Đăng xuất
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin 6 Tabs Navigation -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button data-admin-tab="overview" onclick="switchAdminTab('overview')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition"><i class="fa-solid fa-chart-line mr-1.5"></i>Tổng quan</button>
+                    <button data-admin-tab="orders" onclick="switchAdminTab('orders')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition"><i class="fa-solid fa-box-archive mr-1.5"></i>Đơn hàng <span id="admin-pending-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-ffOrange text-white text-[10px]">0</span></button>
+                    <button data-admin-tab="products" onclick="switchAdminTab('products')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition"><i class="fa-solid fa-gem mr-1.5"></i>Sản phẩm & Giá</button>
+                    <button data-admin-tab="payment" onclick="switchAdminTab('payment')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition"><i class="fa-solid fa-qrcode mr-1.5"></i>Ngân hàng & QR</button>
+                    <button data-admin-tab="shop" onclick="switchAdminTab('shop')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition"><i class="fa-solid fa-sliders mr-1.5"></i>Cấu hình Shop</button>
+                    <button data-admin-tab="backup" onclick="switchAdminTab('backup')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition"><i class="fa-solid fa-database mr-1.5"></i>Sao lưu & Bảo mật</button>
+                </div>
+
+                <!-- Tab 1: Overview -->
+                <div id="admin-panel-overview" class="admin-panel space-y-6">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10">
+                            <div class="text-xs text-slate-400 font-medium">Doanh thu hoàn thành</div>
+                            <div id="kpi-revenue" class="text-xl sm:text-2xl font-extrabold text-trustGreen mt-1">0đ</div>
+                        </div>
+                        <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10">
+                            <div class="text-xs text-slate-400 font-medium">Đơn hôm nay</div>
+                            <div id="kpi-today" class="text-xl sm:text-2xl font-extrabold text-white mt-1">0</div>
+                        </div>
+                        <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10">
+                            <div class="text-xs text-slate-400 font-medium">Đơn chờ xác nhận</div>
+                            <div id="kpi-pending" class="text-xl sm:text-2xl font-extrabold text-ffOrange mt-1">0</div>
+                        </div>
+                        <div class="glass-card p-4 sm:p-5 rounded-2xl border border-white/10">
+                            <div class="text-xs text-slate-400 font-medium">Tỷ lệ hoàn tất</div>
+                            <div id="kpi-rate" class="text-xl sm:text-2xl font-extrabold text-diamondSky mt-1">100%</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 glass-card p-5 rounded-3xl border border-white/10">
+                            <h3 class="text-sm font-bold text-white mb-4">Biểu đồ doanh thu 7 ngày gần nhất</h3>
+                            <div class="h-64 w-full relative">
+                                <canvas id="revenue-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="glass-card p-5 rounded-3xl border border-white/10 flex flex-col">
+                            <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+                                <span>Đơn cần duyệt gấp</span>
+                                <button onclick="switchAdminTab('orders')" class="text-xs text-diamondSky hover:underline">Xem tất cả</button>
+                            </h3>
+                            <div id="urgent-orders-list" class="space-y-2.5 flex-1 overflow-y-auto max-h-64 pr-1">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Orders Management -->
+                <div id="admin-panel-orders" class="admin-panel hidden glass-card p-5 rounded-3xl border border-white/10 space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2 flex-1">
+                            <input type="text" id="admin-order-search" oninput="renderAdminOrders()" placeholder="Tìm mã đơn, UID, SĐT..."
+                                class="bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white outline-none focus:border-diamondSky w-full sm:w-64">
+                            <select id="admin-order-filter" onchange="renderAdminOrders()" class="bg-bgSlate border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
+                                <option value="all">Tất cả trạng thái</option>
+                                <option value="pending_payment">Chờ thanh toán</option>
+                                <option value="awaiting_confirmation">Chờ xác nhận</option>
+                                <option value="processing">Đang nạp</option>
+                                <option value="completed">Hoàn thành</option>
+                                <option value="cancelled">Đã hủy / Hoàn tiền</option>
+                            </select>
+                        </div>
+                        <button onclick="exportOrdersCSV()" class="px-4 py-2 rounded-xl bg-trustGreen/15 hover:bg-trustGreen/25 border border-trustGreen/30 text-trustGreen text-xs font-bold flex items-center gap-2 shrink-0">
+                            <i class="fa-solid fa-file-excel"></i> Xuất báo cáo CSV (Excel)
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="text-slate-400 border-b border-white/10">
+                                <tr>
+                                    <th class="py-3 pr-3">Mã đơn / Thời gian</th>
+                                    <th class="py-3 pr-3">UID & Game</th>
+                                    <th class="py-3 pr-3">Gói & Số tiền</th>
+                                    <th class="py-3 pr-3">Trạng thái</th>
+                                    <th class="py-3 text-right">Thao tác nhanh</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-tbody" class="divide-y divide-white/5">
+                                <!-- Rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Products & Pricing -->
+                <div id="admin-panel-products" class="admin-panel hidden glass-card p-5 rounded-3xl border border-white/10 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-base font-bold text-white">Danh sách gói Kim Cương & Mệnh giá</h3>
+                            <p class="text-xs text-slate-400">Thay đổi sẽ cập nhật ngay lập tức trên trang bán hàng.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="confirmResetDefaultProducts()" class="px-3.5 py-2 rounded-xl bg-bgSlate hover:bg-slate-800 border border-white/10 text-xs font-semibold text-slate-300">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Khôi phục giá 2026
+                            </button>
+                            <button onclick="openProductModal(null)" class="px-4 py-2 rounded-xl bg-ffOrange hover:bg-orange-500 text-white text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Thêm gói mới
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="text-slate-400 border-b border-white/10">
+                                <tr>
+                                    <th class="py-3 pr-3">Tên gói</th>
+                                    <th class="py-3 pr-3">Danh mục</th>
+                                    <th class="py-3 pr-3">Giá gốc</th>
+                                    <th class="py-3 pr-3">Giá bán</th>
+                                    <th class="py-3 pr-3">Trạng thái</th>
+                                    <th class="py-3 text-right">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-tbody" class="divide-y divide-white/5">
+                                <!-- Rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Payment & VietQR -->
+                <div id="admin-panel-payment" class="admin-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <form onsubmit="handleSavePaymentSettings(event)" class="lg:col-span-7 glass-card p-5 sm:p-6 rounded-3xl border border-white/10 space-y-4">
+                        <h3 class="text-base font-bold text-white border-b border-white/10 pb-3">Cấu hình Ngân hàng & Mã QR Thanh toán</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Ngân hàng (Chuẩn VietQR)</label>
+                                <select id="pay-bank-code" onchange="updateAdminQrPreview()" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none"></select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Mẫu giao diện VietQR</label>
+                                <select id="pay-qr-template" onchange="updateAdminQrPreview()" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                                    <option value="compact2">compact2 (Có logo & thông tin)</option>
+                                    <option value="compact">compact (Gọn nhẹ)</option>
+                                    <option value="qr_only">qr_only (Chỉ mã QR)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Số tài khoản ngân hàng</label>
+                                <input type="text" id="pay-acc-num" oninput="updateAdminQrPreview()" placeholder="0000000000" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Tên chủ tài khoản (Không dấu)</label>
+                                <input type="text" id="pay-acc-name" oninput="updateAdminQrPreview()" placeholder="NGUYEN VAN A" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm uppercase text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Tiền tố nội dung CK</label>
+                                <input type="text" id="pay-memo-prefix" oninput="updateAdminQrPreview()" placeholder="FF" maxlength="8" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm uppercase text-white outline-none">
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/10 space-y-2.5">
+                            <div class="text-xs font-bold text-slate-300">Bật / tắt phương thức thanh toán</div>
+                            <label class="flex items-center gap-2.5 text-sm text-slate-200 cursor-pointer">
+                                <input type="checkbox" id="pay-enable-vietqr" class="w-4 h-4 accent-ffOrange rounded"> Quét mã VietQR tự động (Khuyên dùng)
+                            </label>
+                            <label class="flex items-center gap-2.5 text-sm text-slate-200 cursor-pointer">
+                                <input type="checkbox" id="pay-enable-bank" class="w-4 h-4 accent-ffOrange rounded"> Chuyển khoản ngân hàng thủ công
+                            </label>
+                            <label class="flex items-center gap-2.5 text-sm text-slate-200 cursor-pointer">
+                                <input type="checkbox" id="pay-enable-momo" class="w-4 h-4 accent-ffOrange rounded"> Ví điện tử MoMo
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-white/10">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Số điện thoại MoMo</label>
+                                <input type="text" id="pay-momo-phone" placeholder="09xxxxxxxx" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Tên chủ ví MoMo</label>
+                                <input type="text" id="pay-momo-name" placeholder="NGUYEN VAN A" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-trustGreen hover:bg-emerald-500 text-bgDeep font-extrabold text-sm transition">
+                            <i class="fa-solid fa-floppy-disk mr-1.5"></i> Lưu cấu hình thanh toán
+                        </button>
+                    </form>
+
+                    <!-- Live VietQR Preview -->
+                    <div class="lg:col-span-5 glass-card p-6 rounded-3xl border border-white/10 flex flex-col items-center justify-center text-center">
+                        <div class="text-xs font-bold uppercase tracking-wider text-diamondSky mb-2">Xem trước trực tiếp (Giả lập 100.000đ)</div>
+                        <div class="bg-white p-3 rounded-2xl shadow-xl w-64 h-64 flex items-center justify-center relative overflow-hidden">
+                            <img id="admin-qr-preview-img" src="" alt="VietQR Preview" class="w-full h-full object-contain hidden">
+                            <div id="admin-qr-preview-fallback" class="flex items-center justify-center"></div>
+                        </div>
+                        <p id="admin-qr-preview-note" class="text-xs text-slate-400 mt-3 max-w-xs">
+                            Mở app ngân hàng quét thử để kiểm tra đúng tên & số tài khoản trước khi bán.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab 5: Shop Settings -->
+                <div id="admin-panel-shop" class="admin-panel hidden glass-card p-5 sm:p-6 rounded-3xl border border-white/10 max-w-3xl">
+                    <form onsubmit="handleSaveShopSettings(event)" class="space-y-4">
+                        <h3 class="text-base font-bold text-white border-b border-white/10 pb-3">Cấu hình thông tin cửa hàng</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Tên cửa hàng</label>
+                                <input type="text" id="set-shop-name" required class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Slogan ngắn</label>
+                                <input type="text" id="set-shop-slogan" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Dòng chữ chạy thông báo trên đầu trang</label>
+                                <input type="text" id="set-shop-marquee" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Hotline / Số Zalo hỗ trợ</label>
+                                <input type="text" id="set-shop-zalo" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Giờ hoạt động</label>
+                                <input type="text" id="set-shop-hours" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Cam kết thời gian giao</label>
+                                <input type="text" id="set-shop-delivery" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                            </div>
+                            <div class="flex items-end">
+                                <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs font-bold text-amber-200 cursor-pointer w-full">
+                                    <input type="checkbox" id="set-shop-maintenance" class="w-4 h-4 accent-amber-500 rounded"> Bật chế độ Bảo trì tạm ngưng nhận đơn
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-trustGreen hover:bg-emerald-500 text-bgDeep font-extrabold text-sm transition">
+                            Lưu cấu hình cửa hàng
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Tab 6: Backup & Security -->
+                <div id="admin-panel-backup" class="admin-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6 rounded-3xl border border-white/10 space-y-4">
+                        <h3 class="text-base font-bold text-white">Đổi mật khẩu Admin</h3>
+                        <form onsubmit="handleChangeAdminPassword(event)" class="space-y-3">
+                            <input type="password" id="new-admin-pass" minlength="6" required placeholder="Mật khẩu mới (tối thiểu 6 ký tự)" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-diamondCyan hover:bg-cyan-400 text-bgDeep font-bold text-xs transition">Cập nhật mật khẩu</button>
+                        </form>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl border border-white/10 space-y-4">
+                        <h3 class="text-base font-bold text-white">Sao lưu & Dữ liệu</h3>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-xl bg-bgSlate hover:bg-slate-800 border border-white/10 text-xs font-semibold text-white">
+                                <i class="fa-solid fa-download mr-1.5"></i> Tải file sao lưu (.json)
+                            </button>
+                            <label class="px-4 py-2.5 rounded-xl bg-bgSlate hover:bg-slate-800 border border-white/10 text-xs font-semibold text-white cursor-pointer">
+                                <i class="fa-solid fa-upload mr-1.5"></i> Khôi phục từ .json
+                                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                            </label>
+                            <button onclick="confirmClearAllOrders()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300">
+                                <i class="fa-solid fa-trash mr-1.5"></i> Xóa toàn bộ đơn test
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-bgDeep/90 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="text-center sm:text-left">
+                <div class="font-bold text-white text-sm" id="footer-shop-name">FF DIAMOND PRO</div>
+                <p class="mt-1">Giờ làm việc: <span id="footer-hours">08:00 - 23:30 hàng ngày</span> • Hỗ trợ Zalo: <span id="footer-zalo" class="text-diamondSky font-semibold">0900.000.000</span></p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="switchMainView('faq')" class="hover:text-white transition">Chính sách minh bạch</button>
+                <button onclick="switchMainView('lookup')" class="hover:text-white transition">Tra cứu đơn</button>
+                <button onclick="switchMainView('admin')" class="hover:text-diamondSky transition font-semibold"><i class="fa-solid fa-lock mr-1"></i>Quản trị</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Modal 1: Thanh toán VietQR & Chuyển khoản -->
+    <div id="payment-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-card border border-white/15 rounded-3xl w-full max-w-2xl my-auto overflow-hidden shadow-2xl">
+            <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between bg-bgSlate/70">
+                <div>
+                    <h3 class="font-extrabold text-white text-base sm:text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-qrcode text-diamondSky"></i> Thanh toán đơn hàng <span id="pay-modal-code" class="text-ffOrange font-mono">FF000000</span>
+                    </h3>
+                    <p class="text-xs text-slate-400">Giữ đơn trong: <span id="pay-countdown" class="text-amber-400 font-mono font-bold">15:00</span></p>
+                </div>
+                <button onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <div id="pay-demo-warning" class="hidden mb-4 p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-200 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span><strong>Chế độ xem trước Demo:</strong> Admin cần cập nhật số tài khoản thật trong trang Quản trị.</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                    <!-- QR Box -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-white p-3 rounded-2xl shadow-xl w-56 h-56 flex items-center justify-center overflow-hidden">
+                            <img id="pay-modal-qr-img" src="" alt="Mã VietQR" class="w-full h-full object-contain hidden">
+                            <div id="pay-modal-qr-fallback" class="flex items-center justify-center"></div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-2 text-center">Mở app ngân hàng bất kỳ → Quét mã QR</p>
+                    </div>
+
+                    <!-- Bank Details -->
+                    <div class="space-y-2.5 text-xs sm:text-sm">
+                        <div class="p-2.5 rounded-xl bg-bgSlate border border-white/5 flex items-center justify-between gap-2">
+                            <div><div class="text-[10px] text-slate-400">Ngân hàng</div><div id="pm-bank" class="font-bold text-white">MB Bank</div></div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-bgSlate border border-white/5 flex items-center justify-between gap-2">
+                            <div><div class="text-[10px] text-slate-400">Số tài khoản</div><div id="pm-acc" class="font-bold font-mono text-white">0000000000</div></div>
+                            <button onclick="copyTextFromEl('pm-acc')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold">Sao chép</button>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-bgSlate border border-white/5 flex items-center justify-between gap-2">
+                            <div><div class="text-[10px] text-slate-400">Chủ tài khoản</div><div id="pm-name" class="font-bold text-white uppercase">CHUA CAP NHAT</div></div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-bgSlate border border-white/5 flex items-center justify-between gap-2">
+                            <div><div class="text-[10px] text-slate-400">Số tiền chính xác</div><div id="pm-amount" class="font-extrabold text-ffOrange font-mono">0</div></div>
+                            <button onclick="copyTextFromEl('pm-amount')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold">Sao chép</button>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-diamondCyan/10 border border-diamondCyan/30 flex items-center justify-between gap-2">
+                            <div><div class="text-[10px] text-diamondSky">Nội dung chuyển khoản (Bắt buộc)</div><div id="pm-memo" class="font-extrabold font-mono text-diamondSky">FF000000</div></div>
+                            <button onclick="copyTextFromEl('pm-memo')" class="px-2.5 py-1.5 rounded-lg bg-diamondCyan text-bgDeep text-[11px] font-bold">Sao chép</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                    <button onclick="handleConfirmTransferred()" class="flex-1 py-3.5 rounded-2xl bg-trustGreen hover:bg-emerald-500 text-bgDeep font-extrabold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-double"></i> Tôi đã chuyển khoản xong
+                    </button>
+                    <button onclick="closePaymentModal()" class="px-5 py-3.5 rounded-2xl bg-bgSlate hover:bg-slate-800 border border-white/10 text-slate-300 font-semibold text-sm transition">
+                        Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Hướng dẫn lấy UID -->
+    <div id="uid-help-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-card border border-white/15 rounded-3xl w-full max-w-md p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-white text-base"><i class="fa-solid fa-circle-question text-diamondSky mr-1.5"></i>Cách lấy UID Free Fire</h3>
+                <button onclick="closeUidHelpModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <ol class="space-y-3 text-sm text-slate-300 list-decimal list-inside">
+                <li>Mở game <strong class="text-white">Free Fire</strong> hoặc <strong class="text-white">Free Fire MAX</strong> trên điện thoại.</li>
+                <li>Nhấn vào <strong class="text-white">Ảnh đại diện (Avatar)</strong> ở góc trên bên trái sảnh chờ.</li>
+                <li>Nhấn biểu tượng <strong class="text-diamondSky">Sao chép</strong> ngay cạnh dãy số <strong class="text-white">UID</strong> (8–12 chữ số) dưới tên nhân vật và dán vào web.</li>
+            </ol>
+            <button onclick="closeUidHelpModal()" class="w-full mt-5 py-2.5 rounded-xl bg-ffOrange text-white font-bold text-sm">Đã hiểu</button>
+        </div>
+    </div>
+
+    <!-- Modal 3: Thêm / Sửa Sản phẩm (Admin) -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="glass-card border border-white/15 rounded-3xl w-full max-w-lg p-6 shadow-2xl my-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="product-modal-title" class="font-bold text-white text-base">Thêm gói nạp mới</h3>
+                <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleSaveProduct(event)" class="space-y-3.5 text-sm">
+                <input type="hidden" id="prod-id">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">Tên gói</label>
+                    <input type="text" id="prod-name" required placeholder="VD: 566 Kim Cương" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2 text-white outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Danh mục</label>
+                        <select id="prod-category" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+                            <option value="Kim Cương">Kim Cương</option>
+                            <option value="Thẻ Hội Viên & Booyah">Thẻ Hội Viên & Booyah</option>
+                            <option value="Ưu Đãi / Nạp Lần Đầu">Ưu Đãi / Nạp Lần Đầu</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Badge nổi bật</label>
+                        <select id="prod-badge" class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+                            <option value="">Không có</option>
+                            <option value="PHỔ BIẾN">PHỔ BIẾN</option>
+                            <option value="HOT">HOT</option>
+                            <option value="BÁN CHẠY">BÁN CHẠY</option>
+                            <option value="TIẾT KIỆM">TIẾT KIỆM</option>
+                            <option value="SIÊU HỜI">SIÊU HỜI</option>
+                            <option value="MỚI">MỚI</option>
+                            <option value="X2 LẦN ĐẦU">X2 LẦN ĐẦU</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Giá gốc (VNĐ)</label>
+                        <input type="number" id="prod-orig" min="0" required class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2 text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Giá bán (VNĐ)</label>
+                        <input type="number" id="prod-price" min="1000" required class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2 text-white outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">Ghi chú ngắn (tùy chọn)</label>
+                    <input type="text" id="prod-note" placeholder="VD: Tùy điều kiện tài khoản..." class="w-full bg-bgSlate border border-slate-700 rounded-xl px-3.5 py-2 text-white outline-none">
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-200">
+                    <input type="checkbox" id="prod-active" checked class="w-4 h-4 accent-trustGreen"> Đang mở bán (Còn hàng)
+                </label>
+                <div class="flex gap-2 pt-2">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-ffOrange text-white font-bold">Lưu gói nạp</button>
+                    <button type="button" onclick="closeProductModal()" class="px-4 py-2.5 rounded-xl bg-bgSlate border border-white/10 text-slate-300">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal (Thay thế confirm() của trình duyệt) -->
+    <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-card border border-white/15 rounded-3xl w-full max-w-sm p-6 text-center shadow-2xl">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-3">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-title" class="font-bold text-white text-base">Xác nhận thao tác</h3>
+            <p id="confirm-message" class="text-xs text-slate-300 mt-1.5 mb-5">Bạn có chắc chắn muốn thực hiện?</p>
+            <div class="flex gap-2.5">
+                <button id="confirm-cancel-btn" class="flex-1 py-2.5 rounded-xl bg-bgSlate border border-white/10 text-slate-300 text-xs font-semibold">Hủy bỏ</button>
+                <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl bg-ffOrange text-white text-xs font-bold">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+    <script>
+        // Danh sách ngân hàng chuẩn VietQR
+        const VIETQR_BANKS = [
+            { code: 'MB', name: 'MB Bank (Quân Đội)' },
+            { code: 'VCB', name: 'Vietcombank' },
+            { code: 'TCB', name: 'Techcombank' },
+            { code: 'BIDV', name: 'BIDV' },
+            { code: 'ICB', name: 'VietinBank' },
+            { code: 'ACB', name: 'ACB' },
+            { code: 'VPB', name: 'VPBank' },
+            { code: 'TPB', name: 'TPBank' },
+            { code: 'TIMO', name: 'Timo by BVBank' },
+            { code: 'CAKE', name: 'CAKE by VPBank' },
+            { code: 'STB', name: 'Sacombank' },
+            { code: 'HDB', name: 'HDBank' },
+            { code: 'VBA', name: 'Agribank' },
+            { code: 'OCB', name: 'OCB' },
+            { code: 'MSB', name: 'MSB' },
+            { code: 'VIB', name: 'VIB' },
+            { code: 'SHB', name: 'SHB' },
+            { code: 'LPB', name: 'LPBank' },
+            { code: 'NAB', name: 'Nam A Bank' },
+        ];
+
+        // Bộ sản phẩm mặc định chuẩn thị trường Việt Nam 2026
+        const DEFAULT_PRODUCTS = [
+            { id: 'p1', name: '25 Kim Cương', category: 'Kim Cương', origPrice: 5000, price: 4850, badge: '', note: '', active: true },
+            { id: 'p2', name: '51 Kim Cương', category: 'Kim Cương', origPrice: 10000, price: 9700, badge: '', note: '', active: true },
+            { id: 'p3', name: '113 Kim Cương', category: 'Kim Cương', origPrice: 20000, price: 19400, badge: 'PHỔ BIẾN', note: '', active: true },
+            { id: 'p4', name: '283 Kim Cương', category: 'Kim Cương', origPrice: 50000, price: 48500, badge: 'HOT', note: '', active: true },
+            { id: 'p5', name: '566 Kim Cương', category: 'Kim Cương', origPrice: 100000, price: 97000, badge: 'BÁN CHẠY', note: '', active: true },
+            { id: 'p6', name: '1.132 Kim Cương', category: 'Kim Cương', origPrice: 200000, price: 193000, badge: 'TIẾT KIỆM', note: '', active: true },
+            { id: 'p7', name: '2.830 Kim Cương', category: 'Kim Cương', origPrice: 500000, price: 482000, badge: 'SIÊU HỜI', note: '', active: true },
+            { id: 'p8', name: '5.750 Kim Cương', category: 'Kim Cương', origPrice: 1000000, price: 960000, badge: '', note: '', active: true },
+            { id: 'p9', name: '11.500 Kim Cương', category: 'Kim Cương', origPrice: 2000000, price: 1910000, badge: '', note: '', active: true },
+            { id: 'p10', name: 'Thẻ Tuần Tiết Kiệm', category: 'Thẻ Hội Viên & Booyah', origPrice: 12000, price: 11500, badge: '', note: '', active: true },
+            { id: 'p11', name: 'Thẻ Tuần VIP', category: 'Thẻ Hội Viên & Booyah', origPrice: 50000, price: 47500, badge: 'HOT', note: '', active: true },
+            { id: 'p12', name: 'Thẻ Lên Cấp', category: 'Thẻ Hội Viên & Booyah', origPrice: 50000, price: 48000, badge: '', note: '', active: true },
+            { id: 'p13', name: 'Thẻ Booyah Pass', category: 'Thẻ Hội Viên & Booyah', origPrice: 55000, price: 52500, badge: 'MỚI', note: '', active: true },
+            { id: 'p14', name: 'Thẻ Tháng VIP', category: 'Thẻ Hội Viên & Booyah', origPrice: 220000, price: 209000, badge: 'BÁN CHẠY', note: '', active: true },
+            { id: 'p15', name: 'Gói Khởi Đầu 100 KC (+100 KC thưởng*)', category: 'Ưu Đãi / Nạp Lần Đầu', origPrice: 25000, price: 23500, badge: 'X2 LẦN ĐẦU', note: '*Thưởng lần đầu tùy điều kiện tài khoản trong game.', active: true },
+        ];
+
+        const DEFAULT_SHOP_SETTINGS = {
+            name: 'FF DIAMOND PRO',
+            slogan: 'Nạp nhanh • Minh bạch • 24/7',
+            marquee: '🔥 Cổng nạp Kim Cương Free Fire tự động 24/7 — Chỉ cần UID, không hỏi mật khẩu — Hỗ trợ VietQR tự động điền tiền & nội dung siêu tốc!',
+            zalo: '0900.000.000',
+            hours: '08:00 - 23:30 hàng ngày',
+            delivery: 'Giao nhanh 1–5 phút',
+            maintenance: false,
+        };
+
+        const DEFAULT_PAYMENT_SETTINGS = {
+            bankCode: 'MB',
+            accountNumber: '0000000000',
+            accountName: 'CHUA CAP NHAT',
+            memoPrefix: 'FF',
+            template: 'compact2',
+            enableVietQR: true,
+            enableBank: true,
+            enableMomo: false,
+            momoPhone: '',
+            momoName: '',
+        };
+
+        const FAQ_ITEMS = [
+            { q: 'Nạp bao lâu thì nhận được Kim Cương?', a: 'Thông thường từ 1 đến 5 phút sau khi shop xác nhận đã nhận được chuyển khoản đúng số tiền và nội dung.' },
+            { q: 'Nếu tôi nhập sai UID thì xử lý như thế nào?', a: 'Nếu đơn hàng chưa được nạp vào hệ thống game, hãy liên hệ Zalo hỗ trợ ngay để Admin đổi lại UID đúng. Trường hợp đã nạp thành công vào UID sai sẽ không thể thu hồi.' },
+            { q: 'Chuyển khoản sai nội dung hoặc thiếu tiền thì sao?', a: 'Bạn đừng lo! Hãy chụp lại biên lai chuyển khoản và nhắn Zalo hỗ trợ kèm Mã đơn hàng, Admin sẽ kiểm tra sao kê và xử lý hoàn tiền hoặc nạp bù.' },
+            { q: 'Có hỗ trợ game Free Fire MAX không?', a: 'Có! Cả hai phiên bản Free Fire thường và Free Fire MAX đều dùng chung UID và được hỗ trợ nạp đầy đủ.' },
+            { q: 'Shop có yêu cầu mật khẩu Facebook/Google không?', a: 'TUYỆT ĐỐI KHÔNG. Shop chỉ cần UID (dãy số 8–12 chữ số). Không bao giờ cung cấp mật khẩu tài khoản game cho bất kỳ ai.' },
+        ];
+
+        const STORAGE_KEYS = {
+            products: 'ff_shop_products_v1',
+            shop: 'ff_shop_settings_v1',
+            payment: 'ff_shop_payment_v1',
+            orders: 'ff_shop_orders_v1',
+            admin: 'ff_shop_admin_v1',
+        };
+
+        // Global State
+        let state = {
+            products: [],
+            shop: {},
+            payment: {},
+            orders: [],
+            adminConfig: null,
+            isAdminLoggedIn: false,
+            selectedCategory: 'Tất cả',
+            selectedProductId: 'p4',
+            selectedGameVersion: 'Free Fire',
+            selectedPaymentMethod: 'vietqr',
+            currentOrder: null,
+            countdownTimer: null,
+            revenueChart: null,
+        };
+
+        // ==================== UTILITIES ====================
+        const esc = (str) => String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        const formatVND = (num) => (Number(num) || 0).toLocaleString('vi-VN') + 'đ';
+
+        async function hashPassword(password) {
+            const data = new TextEncoder().encode(password + '_ff_salt_2026');
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-950/95 border-trustGreen/50 text-emerald-200',
+                error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+                warning: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+                info: 'bg-slate-900/95 border-diamondSky/50 text-sky-200',
+            };
+            const icons = {
+                success: 'fa-circle-check text-trustGreen',
+                error: 'fa-circle-xmark text-rose-400',
+                warning: 'fa-triangle-exclamation text-amber-400',
+                info: 'fa-circle-info text-diamondSky',
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-2xl backdrop-blur-md flex items-start gap-2.5 text-xs font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+            el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm mt-0.5 shrink-0"></i><span>${esc(message)}</span>`;
+            container.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; setTimeout(() => el.remove(), 300); }, 3500);
+        }
+
+        function customConfirm(title, message, onOk) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            const okBtn = document.getElementById('confirm-ok-btn');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+            const cleanup = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); okBtn.onclick = null; cancelBtn.onclick = null; };
+            okBtn.onclick = () => { cleanup(); onOk(); };
+            cancelBtn.onclick = cleanup;
+        }
+
+        function copyTextFromEl(elId) {
+            const txt = document.getElementById(elId)?.textContent?.trim() || '';
+            if (!txt) return;
+            const ta = document.createElement('textarea');
+            ta.value = txt; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(`Đã sao chép: ${txt}`, 'success'); }
+            catch { showToast('Không thể sao chép tự động', 'error'); }
+            ta.remove();
+        }
+
+        function copyRawText(txt) {
+            const ta = document.createElement('textarea');
+            ta.value = txt; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(`Đã sao chép: ${txt}`, 'success'); }
+            catch { showToast('Không thể sao chép', 'error'); }
+            ta.remove();
+        }
+
+        function buildVietQrUrl(amount, memo) {
+            const p = state.payment;
+            const acc = encodeURIComponent((p.accountNumber || '').trim());
+            const bank = encodeURIComponent(p.bankCode || 'MB');
+            const tpl = encodeURIComponent(p.template || 'compact2');
+            const accName = encodeURIComponent((p.accountName || '').trim());
+            const addInfo = encodeURIComponent((memo || '').trim());
+            return `https://img.vietqr.io/image/${bank}-${acc}-${tpl}.png?amount=${Math.round(amount)}&addInfo=${addInfo}&accountName=${accName}`;
+        }
+
+        function renderQrWithFallback(imgEl, fallbackEl, amount, memo) {
+            const isDemo = !state.payment.accountNumber || state.payment.accountNumber === '0000000000';
+            fallbackEl.innerHTML = '';
+            imgEl.classList.add('hidden');
+            if (isDemo || typeof QRCode !== 'undefined') {
+                // Luôn chuẩn bị fallback nội bộ để không bao giờ vỡ ảnh
+                new QRCode(fallbackEl, {
+                    text: `VIETQR|${state.payment.bankCode}|${state.payment.accountNumber}|${amount}|${memo}`,
+                    width: 200,
+                    height: 200,
+                    colorDark: '#090D16',
+                    colorLight: '#ffffff',
+                });
+            }
+            if (!isDemo) {
+                const url = buildVietQrUrl(amount, memo);
+                imgEl.onload = () => { imgEl.classList.remove('hidden'); fallbackEl.classList.add('hidden'); };
+                imgEl.onerror = () => { imgEl.classList.add('hidden'); fallbackEl.classList.remove('hidden'); };
+                imgEl.src = url;
+            } else {
+                fallbackEl.classList.remove('hidden');
+            }
+        }
+
+        // ==================== STORAGE LOAD / SAVE ====================
+        function loadAllData() {
+            try {
+                state.products = JSON.parse(localStorage.getItem(STORAGE_KEYS.products)) || structuredClone(DEFAULT_PRODUCTS);
+                state.shop = { ...DEFAULT_SHOP_SETTINGS, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.shop)) || {}) };
+                state.payment = { ...DEFAULT_PAYMENT_SETTINGS, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.payment)) || {}) };
+                state.orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders)) || [];
+                state.adminConfig = JSON.parse(localStorage.getItem(STORAGE_KEYS.admin)) || null;
+            } catch (e) {
+                state.products = structuredClone(DEFAULT_PRODUCTS);
+                state.shop = structuredClone(DEFAULT_SHOP_SETTINGS);
+                state.payment = structuredClone(DEFAULT_PAYMENT_SETTINGS);
+                state.orders = [];
+            }
+        }
+        const saveProducts = () => localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(state.products));
+        const saveShop = () => localStorage.setItem(STORAGE_KEYS.shop, JSON.stringify(state.shop));
+        const savePayment = () => localStorage.setItem(STORAGE_KEYS.payment, JSON.stringify(state.payment));
+        const saveOrders = () => localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(state.orders));
+        const saveAdminConfig = () => localStorage.setItem(STORAGE_KEYS.admin, JSON.stringify(state.adminConfig));
+
+        // ==================== VIEW NAVIGATION ====================
+        function switchMainView(view) {
+            ['shop', 'lookup', 'faq', 'admin'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+            });
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === view;
+                btn.className = `nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 ${active ? 'bg-ffOrange text-white shadow-md shadow-orange-500/20' : 'text-slate-300 hover:text-white hover:bg-white/5'}`;
+            });
+            document.querySelectorAll('.nav-tab-btn-m').forEach(btn => {
+                const active = btn.dataset.nav === view;
+                btn.className = `nav-tab-btn-m flex-1 py-1.5 rounded-lg text-xs font-semibold flex flex-col items-center gap-1 ${active ? 'text-ffOrange bg-ffOrange/10' : 'text-slate-400'}`;
+            });
+            if (view === 'lookup') renderRecentCompleted();
+            if (view === 'faq') { renderPriceCompare(); renderFaq(); }
+            if (view === 'admin') renderAdminEntry();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== SHOP UI ====================
+        function applyShopBranding() {
+            document.getElementById('nav-shop-name').textContent = state.shop.name;
+            document.getElementById('nav-shop-slogan').textContent = state.shop.slogan;
+            document.getElementById('marquee-text').textContent = state.shop.marquee;
+            document.getElementById('hero-delivery-badge').textContent = state.shop.delivery;
+            document.getElementById('footer-shop-name').textContent = state.shop.name;
+            document.getElementById('footer-hours').textContent = state.shop.hours;
+            document.getElementById('footer-zalo').textContent = state.shop.zalo;
+            document.getElementById('maintenance-banner').classList.toggle('hidden', !state.shop.maintenance);
+            const btnOrder = document.getElementById('btn-create-order');
+            if (state.shop.maintenance) {
+                btnOrder.disabled = true;
+                btnOrder.classList.add('opacity-50', 'cursor-not-allowed');
+                btnOrder.innerHTML = '<i class="fa-solid fa-wrench"></i> Đang bảo trì tạm ngưng';
+            } else {
+                btnOrder.disabled = false;
+                btnOrder.classList.remove('opacity-50', 'cursor-not-allowed');
+                btnOrder.innerHTML = '<i class="fa-solid fa-bolt"></i> Tạo đơn & Thanh toán ngay';
+            }
+        }
+
+        function setGameVersion(ver) {
+            state.selectedGameVersion = ver;
+            document.querySelectorAll('.game-ver-btn').forEach(btn => {
+                const active = btn.dataset.gameVer === ver;
+                btn.className = `game-ver-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition ${active ? 'bg-ffOrange/15 border-ffOrange text-white' : 'bg-bgSlate border-slate-700 text-slate-400 hover:border-slate-500'}`;
+            });
+            updateSummary();
+        }
+
+        function renderCategoryTabs() {
+            const cats = ['Tất cả', 'Kim Cương', 'Thẻ Hội Viên & Booyah', 'Ưu Đãi / Nạp Lần Đầu'];
+            document.getElementById('category-tabs').innerHTML = cats.map(c => {
+                const active = state.selectedCategory === c;
+                return `<button onclick="selectCategory('${esc(c)}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition ${active ? 'bg-diamondCyan/15 border-diamondCyan text-diamondSky' : 'bg-bgSlate border-white/10 text-slate-400 hover:text-white'}">${esc(c)}</button>`;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            state.selectedCategory = cat;
+            renderCategoryTabs();
+            renderShopProducts();
+        }
+
+        function renderShopProducts() {
+            const query = (document.getElementById('product-search')?.value || '').toLowerCase().trim();
+            const filtered = state.products.filter(p => {
+                const matchCat = state.selectedCategory === 'Tất cả' || p.category === state.selectedCategory;
+                const matchQ = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+                return matchCat && matchQ;
+            });
+            const grid = document.getElementById('shop-products-grid');
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-400">Không tìm thấy gói nạp phù hợp.</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(p => {
+                const savePct = p.origPrice > p.price ? Math.round(((p.origPrice - p.price) / p.origPrice) * 100) : 0;
+                const isSelected = state.selectedProductId === p.id;
+                const isDisabled = !p.active;
+                return `
+                <button type="button" ${isDisabled ? 'disabled' : `onclick="selectProduct('${esc(p.id)}')"`}
+                    class="product-card relative text-left p-3.5 rounded-2xl border bg-bgSlate/80 ${isSelected ? 'selected' : 'border-white/10'} ${isDisabled ? 'disabled opacity-50 cursor-not-allowed' : ''}">
+                    ${p.badge ? `<span class="absolute -top-2 right-2.5 px-2 py-0.5 rounded-full text-[9px] font-extrabold tracking-wide bg-gradient-to-r from-ffOrange to-amber-500 text-white shadow">${esc(p.badge)}</span>` : ''}
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <i class="fa-solid ${p.category === 'Kim Cương' ? 'fa-gem text-diamondSky' : 'fa-id-card text-amber-400'} text-sm"></i>
+                        <span class="text-xs sm:text-sm font-bold text-white leading-tight">${esc(p.name)}</span>
+                    </div>
+                    ${p.note ? `<p class="text-[10px] text-amber-300/80 mb-1.5 leading-snug">${esc(p.note)}</p>` : ''}
+                    <div class="mt-2 flex items-end justify-between gap-1">
+                        <div>
+                            <div class="text-sm sm:text-base font-extrabold text-ffOrange">${formatVND(p.price)}</div>
+                            ${p.origPrice > p.price ? `<div class="text-[10px] text-slate-500 line-through">${formatVND(p.origPrice)}</div>` : ''}
+                        </div>
+                        ${isDisabled ? `<span class="text-[10px] font-bold text-rose-400">Tạm hết</span>` : (savePct > 0 ? `<span class="text-[10px] font-bold text-trustGreen bg-trustGreen/10 px-1.5 py-0.5 rounded-md">-${savePct}%</span>` : '')}
+                    </div>
+                </button>`;
+            }).join('');
+        }
+
+        function selectProduct(id) {
+            state.selectedProductId = id;
+            renderShopProducts();
+            updateSummary();
+        }
+
+        function renderPaymentMethods() {
+            const methods = [];
+            if (state.payment.enableVietQR) methods.push({ id: 'vietqr', label: 'Quét mã VietQR', desc: 'Tự điền tiền & nội dung', icon: 'fa-qrcode text-diamondSky' });
+            if (state.payment.enableBank) methods.push({ id: 'bank', label: 'Chuyển khoản NH', desc: 'Chuyển khoản thủ công', icon: 'fa-building-columns text-trustGreen' });
+            if (state.payment.enableMomo) methods.push({ id: 'momo', label: 'Ví MoMo', desc: state.payment.momoPhone || 'Thanh toán nhanh', icon: 'fa-wallet text-pink-400' });
+            if (!methods.length) methods.push({ id: 'vietqr', label: 'Quét mã VietQR', desc: 'Mặc định', icon: 'fa-qrcode text-diamondSky' });
+            if (!methods.some(m => m.id === state.selectedPaymentMethod)) state.selectedPaymentMethod = methods[0].id;
+
+            document.getElementById('payment-methods-list').innerHTML = methods.map(m => {
+                const active = state.selectedPaymentMethod === m.id;
+                return `
+                <button type="button" onclick="selectPaymentMethod('${m.id}')"
+                    class="p-3.5 rounded-2xl border text-left transition flex items-start gap-3 ${active ? 'bg-diamondCyan/10 border-diamondCyan shadow-md' : 'bg-bgSlate border-white/10 hover:border-white/25'}">
+                    <i class="fa-solid ${m.icon} text-lg mt-0.5"></i>
+                    <div>
+                        <div class="text-xs sm:text-sm font-bold text-white">${esc(m.label)}</div>
+                        <div class="text-[11px] text-slate-400">${esc(m.desc)}</div>
+                    </div>
+                </button>`;
+            }).join('');
+        }
+
+        function selectPaymentMethod(id) {
+            state.selectedPaymentMethod = id;
+            renderPaymentMethods();
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const uid = document.getElementById('input-uid')?.value.trim() || '';
+            const server = document.getElementById('input-server')?.value || 'Việt Nam (VN)';
+            const prod = state.products.find(p => p.id === state.selectedProductId);
+            document.getElementById('sum-uid').textContent = uid || '—';
+            document.getElementById('sum-ver-server').textContent = `${state.selectedGameVersion} • ${server}`;
+            document.getElementById('sum-package').textContent = prod ? prod.name : 'Chưa chọn gói';
+            const methodMap = { vietqr: 'Quét mã VietQR', bank: 'Chuyển khoản ngân hàng', momo: 'Ví MoMo' };
+            document.getElementById('sum-method').textContent = methodMap[state.selectedPaymentMethod] || 'VietQR';
+
+            if (prod) {
+                document.getElementById('sum-total-price').textContent = formatVND(prod.price);
+                const savings = Math.max(0, prod.origPrice - prod.price);
+                document.getElementById('sum-savings-row').classList.toggle('hidden', savings <= 0);
+                document.getElementById('sum-savings').textContent = formatVND(savings);
+                const origEl = document.getElementById('sum-orig-price');
+                origEl.classList.toggle('hidden', savings <= 0);
+                origEl.textContent = formatVND(prod.origPrice);
+            } else {
+                document.getElementById('sum-total-price').textContent = '0đ';
+                document.getElementById('sum-savings-row').classList.add('hidden');
+            }
+        }
+
+        function validateUid() {
+            const input = document.getElementById('input-uid');
+            const clean = input.value.replace(/\D/g, '');
+            if (clean !== input.value) input.value = clean;
+            const valid = /^\d{8,12}$/.test(clean);
+            document.getElementById('uid-error').classList.toggle('hidden', valid || clean.length === 0);
+            document.getElementById('uid-status-icon').classList.toggle('hidden', !valid);
+            updateSummary();
+            return valid;
+        }
+
+        function openUidHelpModal() { const m = document.getElementById('uid-help-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeUidHelpModal() { const m = document.getElementById('uid-help-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+        // ==================== ORDER CREATION & PAYMENT ====================
+        function handleCreateOrder() {
+            if (state.shop.maintenance) { showToast('Hệ thống đang bảo trì, vui lòng quay lại sau.', 'warning'); return; }
+            const uid = document.getElementById('input-uid').value.trim();
+            if (!/^\d{8,12}$/.test(uid)) {
+                document.getElementById('uid-error').classList.remove('hidden');
+                document.getElementById('input-uid').focus();
+                showToast('Vui lòng nhập UID Free Fire hợp lệ (8 đến 12 chữ số).', 'error');
+                return;
+            }
+            const prod = state.products.find(p => p.id === state.selectedProductId && p.active);
+            if (!prod) { showToast('Vui lòng chọn một gói nạp còn hàng.', 'error'); return; }
+
+            const prefix = (state.payment.memoPrefix || 'FF').toUpperCase().replace(/[^A-Z0-9]/g, '') || 'FF';
+            const rand = Math.floor(100000 + Math.random() * 900000);
+            const code = `${prefix}${rand}`;
+            const order = {
+                id: code,
+                code,
+                uid,
+                gameVersion: state.selectedGameVersion,
+                server: document.getElementById('input-server').value,
+                contact: document.getElementById('input-contact').value.trim(),
+                productName: prod.name,
+                productCategory: prod.category,
+                amount: prod.price,
+                memo: code,
+                method: state.selectedPaymentMethod,
+                status: 'pending_payment',
+                adminNote: '',
+                createdAt: new Date().toISOString(),
+            };
+            state.orders.unshift(order);
+            saveOrders();
+            state.currentOrder = order;
+            openPaymentModal(order);
+            showToast(`Đã tạo đơn hàng ${code}!`, 'success');
+        }
+
+        function openPaymentModal(order) {
+            const modal = document.getElementById('payment-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            document.getElementById('pay-modal-code').textContent = order.code;
+            const bank = VIETQR_BANKS.find(b => b.code === state.payment.bankCode);
+            document.getElementById('pm-bank').textContent = order.method === 'momo' ? 'Ví MoMo' : (bank ? bank.name : state.payment.bankCode);
+            document.getElementById('pm-acc').textContent = order.method === 'momo' ? (state.payment.momoPhone || 'Chưa cập nhật') : state.payment.accountNumber;
+            document.getElementById('pm-name').textContent = order.method === 'momo' ? (state.payment.momoName || 'CHƯA CẬP NHẬT') : state.payment.accountName;
+            document.getElementById('pm-amount').textContent = String(order.amount);
+            document.getElementById('pm-memo').textContent = order.memo;
+
+            const isDemo = !state.payment.accountNumber || state.payment.accountNumber === '0000000000';
+            document.getElementById('pay-demo-warning').classList.toggle('hidden', !isDemo);
+            renderQrWithFallback(document.getElementById('pay-modal-qr-img'), document.getElementById('pay-modal-qr-fallback'), order.amount, order.memo);
+
+            clearInterval(state.countdownTimer);
+            let secs = 15 * 60;
+            const cdEl = document.getElementById('pay-countdown');
+            cdEl.textContent = '15:00';
+            state.countdownTimer = setInterval(() => {
+                secs--;
+                if (secs <= 0) { clearInterval(state.countdownTimer); cdEl.textContent = 'Hết hạn giữ đơn'; return; }
+                const m = String(Math.floor(secs / 60)).padStart(2, '0');
+                const s = String(secs % 60).padStart(2, '0');
+                cdEl.textContent = `${m}:${s}`;
+            }, 1000);
+        }
+
+        function closePaymentModal() {
+            clearInterval(state.countdownTimer);
+            const modal = document.getElementById('payment-modal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+        }
+
+        function handleConfirmTransferred() {
+            if (!state.currentOrder) return;
+            const target = state.orders.find(o => o.code === state.currentOrder.code);
+            if (target) { target.status = 'awaiting_confirmation'; saveOrders(); }
+            closePaymentModal();
+            showToast(`Đã gửi xác nhận cho đơn ${state.currentOrder.code}. Shop sẽ kiểm tra ngay!`, 'success');
+            document.getElementById('lookup-input').value = state.currentOrder.code;
+            switchMainView('lookup');
+            renderLookupResults(state.currentOrder.code);
+        }
+
+        // ==================== LOOKUP & FAQ ====================
+        function statusMeta(status) {
+            const map = {
+                pending_payment: { label: 'Chờ thanh toán', cls: 'bg-slate-700 text-slate-200', step: 1 },
+                awaiting_confirmation: { label: 'Chờ xác nhận tiền', cls: 'bg-amber-500/20 text-amber-300 border border-amber-500/30', step: 2 },
+                processing: { label: 'Đang nạp vào UID', cls: 'bg-diamondCyan/20 text-diamondSky border border-diamondCyan/30', step: 3 },
+                completed: { label: 'Hoàn thành', cls: 'bg-trustGreen/20 text-trustGreen border border-trustGreen/30', step: 4 },
+                cancelled: { label: 'Đã hủy / Hoàn tiền', cls: 'bg-rose-500/20 text-rose-300 border border-rose-500/30', step: 0 },
+            };
+            return map[status] || map.pending_payment;
+        }
+
+        function handleLookupSubmit(e) {
+            e.preventDefault();
+            const q = document.getElementById('lookup-input').value.trim();
+            if (!q) { showToast('Vui lòng nhập mã đơn hàng hoặc UID.', 'warning'); return; }
+            renderLookupResults(q);
+        }
+
+        function renderLookupResults(q) {
+            const ql = q.toLowerCase();
+            const matches = state.orders.filter(o => o.code.toLowerCase() === ql || o.uid === q);
+            const container = document.getElementById('lookup-results');
+            if (!matches.length) {
+                container.innerHTML = `<div class="p-6 text-center rounded-2xl bg-bgSlate border border-white/5 text-sm text-slate-400">Không tìm thấy đơn hàng nào khớp với <strong class="text-white">${esc(q)}</strong>.</div>`;
+                return;
+            }
+            container.innerHTML = matches.map(o => {
+                const st = statusMeta(o.status);
+                const steps = ['Chờ TT', 'Chờ duyệt', 'Đang nạp', 'Hoàn thành'];
+                return `
+                <div class="p-5 rounded-2xl bg-bgSlate border border-white/10 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="font-mono font-extrabold text-ffOrange text-base">${esc(o.code)}</span>
+                            <span class="text-xs text-slate-400 ml-2">${new Date(o.createdAt).toLocaleString('vi-VN')}</span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${st.cls}">${st.label}</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                        <div><div class="text-slate-400">UID nhận</div><div class="font-bold text-white">${esc(o.uid)}</div></div>
+                        <div><div class="text-slate-400">Gói nạp</div><div class="font-bold text-diamondSky">${esc(o.productName)}</div></div>
+                        <div><div class="text-slate-400">Số tiền</div><div class="font-bold text-white">${formatVND(o.amount)}</div></div>
+                        <div><div class="text-slate-400">Phiên bản</div><div class="font-medium text-slate-200">${esc(o.gameVersion)}</div></div>
+                    </div>
+                    ${st.step > 0 ? `
+                    <div class="grid grid-cols-4 gap-1.5 pt-2">
+                        ${steps.map((s, idx) => `<div class="text-center"><div class="h-1.5 rounded-full mb-1 ${idx + 1 <= st.step ? 'bg-trustGreen' : 'bg-slate-700'}"></div><span class="text-[10px] ${idx + 1 <= st.step ? 'text-trustGreen font-bold' : 'text-slate-500'}">${s}</span></div>`).join('')}
+                    </div>` : `<div class="text-xs text-rose-300 bg-rose-500/10 p-2.5 rounded-xl">Đơn hàng đã bị hủy. ${o.adminNote ? `Lý do: ${esc(o.adminNote)}` : 'Liên hệ Zalo để được hỗ trợ hoàn tiền.'}</div>`}
+                    ${o.adminNote && st.step > 0 ? `<div class="text-xs text-amber-200 bg-amber-500/10 p-2.5 rounded-xl"><strong>Ghi chú từ Admin:</strong> ${esc(o.adminNote)}</div>` : ''}
+                </div>`;
+            }).join('');
+        }
+
+        function maskUid(uid) {
+            if (!uid || uid.length < 6) return '****';
+            return uid.slice(0, 3) + '****' + uid.slice(-2);
+        }
+
+        function renderRecentCompleted() {
+            const done = state.orders.filter(o => o.status === 'completed').slice(0, 8);
+            const tbody = document.getElementById('recent-completed-tbody');
+            if (!done.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">Chưa có giao dịch công khai hoàn thành nào.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = done.map(o => `
+                <tr>
+                    <td class="py-2.5 pr-4 font-mono text-white font-semibold">${esc(o.code)}</td>
+                    <td class="py-2.5 pr-4 font-mono text-slate-300">${esc(maskUid(o.uid))}</td>
+                    <td class="py-2.5 pr-4 text-diamondSky font-medium">${esc(o.productName)}</td>
+                    <td class="py-2.5 pr-4 text-white font-bold">${formatVND(o.amount)}</td>
+                    <td class="py-2.5 text-right text-slate-400">${new Date(o.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</td>
+                </tr>`).join('');
+        }
+
+        function renderPriceCompare() {
+            document.getElementById('price-compare-tbody').innerHTML = state.products.map(p => {
+                const save = Math.max(0, p.origPrice - p.price);
+                return `
+                <tr>
+                    <td class="py-3 px-4 font-semibold text-white">${esc(p.name)}</td>
+                    <td class="py-3 px-4 text-slate-400">${esc(p.category)}</td>
+                    <td class="py-3 px-4 text-slate-500 line-through">${formatVND(p.origPrice)}</td>
+                    <td class="py-3 px-4 font-bold text-ffOrange">${formatVND(p.price)}</td>
+                    <td class="py-3 px-4 text-right font-bold text-trustGreen">${save > 0 ? '-' + formatVND(save) : '—'}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function renderFaq() {
+            document.getElementById('faq-accordion').innerHTML = FAQ_ITEMS.map((item, idx) => `
+                <details class="group rounded-2xl bg-bgSlate border border-white/10 overflow-hidden" ${idx === 0 ? 'open' : ''}>
+                    <summary class="flex items-center justify-between gap-3 p-4 cursor-pointer font-semibold text-sm text-white list-none">
+                        <span>${esc(item.q)}</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <div class="px-4 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed">${esc(item.a)}</div>
+                </details>`).join('');
+        }
+
+        // ==================== ADMIN AUTH & DASHBOARD ====================
+        function renderAdminEntry() {
+            const gate = document.getElementById('admin-auth-gate');
+            const dash = document.getElementById('admin-dashboard');
+            if (state.isAdminLoggedIn) {
+                gate.classList.add('hidden');
+                dash.classList.remove('hidden');
+                document.getElementById('admin-logged-user').textContent = state.adminConfig?.user || 'admin';
+                switchAdminTab('overview');
+                return;
+            }
+            dash.classList.add('hidden');
+            gate.classList.remove('hidden');
+            const isSetup = !state.adminConfig;
+            document.getElementById('admin-setup-form').classList.toggle('hidden', !isSetup);
+            document.getElementById('admin-login-form').classList.toggle('hidden', isSetup);
+            document.getElementById('admin-auth-title').textContent = isSetup ? 'Thiết lập Admin lần đầu' : 'Đăng nhập Quản trị';
+        }
+
+        async function handleAdminSetup(e) {
+            e.preventDefault();
+            const user = document.getElementById('setup-admin-user').value.trim();
+            const pass = document.getElementById('setup-admin-pass').value;
+            const passHash = await hashPassword(pass);
+            state.adminConfig = { user, passHash };
+            saveAdminConfig();
+            state.isAdminLoggedIn = true;
+            showToast('Đã tạo tài khoản Admin thành công!', 'success');
+            renderAdminEntry();
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-admin-user').value.trim();
+            const pass = document.getElementById('login-admin-pass').value;
+            const passHash = await hashPassword(pass);
+            if (state.adminConfig && user === state.adminConfig.user && passHash === state.adminConfig.passHash) {
+                state.isAdminLoggedIn = true;
+                showToast('Đăng nhập quản trị thành công!', 'success');
+                renderAdminEntry();
+            } else {
+                showToast('Sai tên đăng nhập hoặc mật khẩu Admin.', 'error');
+            }
+        }
+
+        function handleAdminLogout() {
+            state.isAdminLoggedIn = false;
+            showToast('Đã đăng xuất khỏi trang quản trị.', 'info');
+            renderAdminEntry();
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`admin-panel-${tab}`).classList.remove('hidden');
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const active = btn.dataset.adminTab === tab;
+                btn.className = `admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition ${active ? 'bg-diamondCyan/15 border-diamondCyan text-diamondSky' : 'bg-bgSlate border-white/10 text-slate-400 hover:text-white'}`;
+            });
+            if (tab === 'overview') renderAdminOverview();
+            if (tab === 'orders') renderAdminOrders();
+            if (tab === 'products') renderAdminProducts();
+            if (tab === 'payment') populatePaymentForm();
+            if (tab === 'shop') populateShopForm();
+        }
+
+        function renderAdminOverview() {
+            const done = state.orders.filter(o => o.status === 'completed');
+            const revenue = done.reduce((s, o) => s + Number(o.amount || 0), 0);
+            const todayStr = new Date().toDateString();
+            const todayCount = state.orders.filter(o => new Date(o.createdAt).toDateString() === todayStr).length;
+            const pendingCount = state.orders.filter(o => o.status === 'awaiting_confirmation' || o.status === 'pending_payment').length;
+            const rate = state.orders.length ? Math.round((done.length / state.orders.length) * 100) : 100;
+
+            document.getElementById('kpi-revenue').textContent = formatVND(revenue);
+            document.getElementById('kpi-today').textContent = todayCount;
+            document.getElementById('kpi-pending').textContent = pendingCount;
+            document.getElementById('admin-pending-badge').textContent = pendingCount;
+            document.getElementById('kpi-rate').textContent = rate + '%';
+
+            // Urgent orders
+            const urgent = state.orders.filter(o => o.status === 'awaiting_confirmation' || o.status === 'processing').slice(0, 6);
+            document.getElementById('urgent-orders-list').innerHTML = urgent.length ? urgent.map(o => `
+                <div class="p-3 rounded-xl bg-bgSlate border border-white/5 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                        <div class="font-mono font-bold text-ffOrange">${esc(o.code)}</div>
+                        <div class="text-slate-400">${esc(o.uid)} • ${formatVND(o.amount)}</div>
+                    </div>
+                    <button onclick="updateOrderStatus('${esc(o.code)}','completed')" class="px-2.5 py-1.5 rounded-lg bg-trustGreen/20 text-trustGreen font-bold hover:bg-trustGreen hover:text-bgDeep transition">Duyệt xong</button>
+                </div>`).join('') : `<div class="text-xs text-slate-500 text-center py-6">Không có đơn chờ duyệt gấp.</div>`;
+
+            // Chart.js 7 days
+            const labels = [];
+            const data = [];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date(); d.setDate(d.getDate() - i);
+                labels.push(d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' }));
+                const ds = d.toDateString();
+                data.push(done.filter(o => new Date(o.createdAt).toDateString() === ds).reduce((s, o) => s + Number(o.amount || 0), 0));
+            }
+            const ctx = document.getElementById('revenue-chart');
+            if (state.revenueChart) state.revenueChart.destroy();
+            state.revenueChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [{ label: 'Doanh thu (VNĐ)', data, backgroundColor: '#06B6D4', borderRadius: 8 }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94A3B8', font: { size: 10 } } },
+                        x: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 10 } } }
+                    }
+                }
+            });
+        }
+
+        function renderAdminOrders() {
+            const q = (document.getElementById('admin-order-search')?.value || '').toLowerCase().trim();
+            const f = document.getElementById('admin-order-filter')?.value || 'all';
+            const list = state.orders.filter(o => {
+                const mf = f === 'all' || o.status === f;
+                const mq = !q || o.code.toLowerCase().includes(q) || o.uid.includes(q) || (o.contact || '').includes(q);
+                return mf && mq;
+            });
+            const tbody = document.getElementById('admin-orders-tbody');
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500">Chưa có đơn hàng nào.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = list.map(o => {
+                const st = statusMeta(o.status);
+                return `
+                <tr>
+                    <td class="py-3 pr-3">
+                        <div class="font-mono font-bold text-white">${esc(o.code)}</div>
+                        <div class="text-[10px] text-slate-500">${new Date(o.createdAt).toLocaleString('vi-VN')}</div>
+                    </td>
+                    <td class="py-3 pr-3">
+                        <div class="font-mono text-diamondSky font-semibold">${esc(o.uid)} <button onclick="copyRawText('${esc(o.uid)}')" class="ml-1 text-slate-400 hover:text-white"><i class="fa-regular fa-copy"></i></button></div>
+                        <div class="text-[10px] text-slate-400">${esc(o.gameVersion)}</div>
+                    </td>
+                    <td class="py-3 pr-3">
+                        <div class="text-white font-medium">${esc(o.productName)}</div>
+                        <div class="text-ffOrange font-bold">${formatVND(o.amount)}</div>
+                    </td>
+                    <td class="py-3 pr-3"><span class="px-2 py-1 rounded-full text-[10px] font-bold ${st.cls}">${st.label}</span></td>
+                    <td class="py-3 text-right whitespace-nowrap space-x-1">
+                        <button onclick="updateOrderStatus('${esc(o.code)}','processing')" title="Đang nạp" class="px-2 py-1 rounded-lg bg-diamondCyan/15 text-diamondSky hover:bg-diamondCyan/30">Nạp</button>
+                        <button onclick="updateOrderStatus('${esc(o.code)}','completed')" title="Hoàn thành" class="px-2 py-1 rounded-lg bg-trustGreen/15 text-trustGreen hover:bg-trustGreen/30">Xong</button>
+                        <button onclick="updateOrderStatus('${esc(o.code)}','cancelled')" title="Hủy" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/30">Hủy</button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function updateOrderStatus(code, status) {
+            const target = state.orders.find(o => o.code === code);
+            if (!target) return;
+            target.status = status;
+            saveOrders();
+            showToast(`Đã cập nhật ${code} sang "${statusMeta(status).label}".`, 'success');
+            renderAdminOrders();
+            renderAdminOverview();
+        }
+
+        function exportOrdersCSV() {
+            const rows = [['Ma Don', 'UID', 'Phien Ban', 'Goi Nap', 'So Tien', 'Trang Thai', 'Thoi Gian']];
+            state.orders.forEach(o => rows.push([o.code, o.uid, o.gameVersion, o.productName, o.amount, o.status, o.createdAt]));
+            const csv = '\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `don-hang-ff-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            showToast('Đã xuất báo cáo CSV (Excel tiếng Việt)!', 'success');
+        }
+
+        // Products CRUD
+        function renderAdminProducts() {
+            document.getElementById('admin-products-tbody').innerHTML = state.products.map(p => `
+                <tr>
+                    <td class="py-3 pr-3 font-bold text-white">${esc(p.name)} ${p.badge ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[9px] bg-ffOrange text-white">${esc(p.badge)}</span>` : ''}</td>
+                    <td class="py-3 pr-3 text-slate-400">${esc(p.category)}</td>
+                    <td class="py-3 pr-3 text-slate-500 line-through">${formatVND(p.origPrice)}</td>
+                    <td class="py-3 pr-3 text-ffOrange font-bold">${formatVND(p.price)}</td>
+                    <td class="py-3 pr-3">
+                        <button onclick="toggleProductActive('${esc(p.id)}')" class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.active ? 'bg-trustGreen/20 text-trustGreen' : 'bg-rose-500/20 text-rose-300'}">
+                            ${p.active ? 'Đang bán' : 'Tạm ẩn'}
+                        </button>
+                    </td>
+                    <td class="py-3 text-right whitespace-nowrap space-x-1">
+                        <button onclick="openProductModal('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-bgSlate border border-white/10 text-slate-200 hover:text-white">Sửa</button>
+                        <button onclick="deleteProduct('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/30">Xóa</button>
+                    </td>
+                </tr>`).join('');
+        }
+
+        function openProductModal(id) {
+            const p = id ? state.products.find(x => x.id === id) : null;
+            document.getElementById('product-modal-title').textContent = p ? 'Chỉnh sửa gói nạp' : 'Thêm gói nạp mới';
+            document.getElementById('prod-id').value = p?.id || '';
+            document.getElementById('prod-name').value = p?.name || '';
+            document.getElementById('prod-category').value = p?.category || 'Kim Cương';
+            document.getElementById('prod-badge').value = p?.badge || '';
+            document.getElementById('prod-orig').value = p?.origPrice ?? '';
+            document.getElementById('prod-price').value = p?.price ?? '';
+            document.getElementById('prod-note').value = p?.note || '';
+            document.getElementById('prod-active').checked = p ? !!p.active : true;
+            const m = document.getElementById('product-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeProductModal() { const m = document.getElementById('product-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+        function handleSaveProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('prod-id').value || ('p_' + Date.now());
+            const obj = {
+                id,
+                name: document.getElementById('prod-name').value.trim(),
+                category: document.getElementById('prod-category').value,
+                badge: document.getElementById('prod-badge').value,
+                origPrice: Number(document.getElementById('prod-orig').value) || 0,
+                price: Number(document.getElementById('prod-price').value) || 0,
+                note: document.getElementById('prod-note').value.trim(),
+                active: document.getElementById('prod-active').checked,
+            };
+            const idx = state.products.findIndex(x => x.id === id);
+            if (idx >= 0) state.products[idx] = obj; else state.products.push(obj);
+            saveProducts();
+            closeProductModal();
+            renderAdminProducts();
+            renderShopProducts();
+            updateSummary();
+            showToast('Đã lưu gói nạp thành công!', 'success');
+        }
+
+        function toggleProductActive(id) {
+            const p = state.products.find(x => x.id === id);
+            if (!p) return;
+            p.active = !p.active;
+            saveProducts(); renderAdminProducts(); renderShopProducts();
+        }
+
+        function deleteProduct(id) {
+            customConfirm('Xóa gói nạp', 'Bạn chắc chắn muốn xóa gói này khỏi bảng giá?', () => {
+                state.products = state.products.filter(x => x.id !== id);
+                saveProducts(); renderAdminProducts(); renderShopProducts();
+                showToast('Đã xóa gói nạp.', 'info');
+            });
+        }
+
+        function confirmResetDefaultProducts() {
+            customConfirm('Khôi phục bảng giá 2026', 'Toàn bộ gói hiện tại sẽ được đặt lại về bộ 15 gói chuẩn thị trường 2026.', () => {
+                state.products = structuredClone(DEFAULT_PRODUCTS);
+                saveProducts(); renderAdminProducts(); renderShopProducts();
+                showToast('Đã khôi phục bảng giá mặc định 2026!', 'success');
+            });
+        }
+
+        // Payment Settings
+        function populatePaymentForm() {
+            const sel = document.getElementById('pay-bank-code');
+            sel.innerHTML = VIETQR_BANKS.map(b => `<option value="${b.code}">${esc(b.name)} (${b.code})</option>`).join('');
+            sel.value = state.payment.bankCode;
+            document.getElementById('pay-qr-template').value = state.payment.template;
+            document.getElementById('pay-acc-num').value = state.payment.accountNumber;
+            document.getElementById('pay-acc-name').value = state.payment.accountName;
+            document.getElementById('pay-memo-prefix').value = state.payment.memoPrefix;
+            document.getElementById('pay-enable-vietqr').checked = !!state.payment.enableVietQR;
+            document.getElementById('pay-enable-bank').checked = !!state.payment.enableBank;
+            document.getElementById('pay-enable-momo').checked = !!state.payment.enableMomo;
+            document.getElementById('pay-momo-phone').value = state.payment.momoPhone || '';
+            document.getElementById('pay-momo-name').value = state.payment.momoName || '';
+            updateAdminQrPreview();
+        }
+
+        function updateAdminQrPreview() {
+            const tmp = {
+                bankCode: document.getElementById('pay-bank-code').value,
+                template: document.getElementById('pay-qr-template').value,
+                accountNumber: document.getElementById('pay-acc-num').value.trim(),
+                accountName: document.getElementById('pay-acc-name').value.trim().toUpperCase(),
+                memoPrefix: document.getElementById('pay-memo-prefix').value.trim().toUpperCase() || 'FF',
+            };
+            const old = state.payment;
+            state.payment = { ...old, ...tmp };
+            renderQrWithFallback(document.getElementById('admin-qr-preview-img'), document.getElementById('admin-qr-preview-fallback'), 100000, `${tmp.memoPrefix}123456`);
+            state.payment = old;
+        }
+
+        function handleSavePaymentSettings(e) {
+            e.preventDefault();
+            state.payment = {
+                bankCode: document.getElementById('pay-bank-code').value,
+                template: document.getElementById('pay-qr-template').value,
+                accountNumber: document.getElementById('pay-acc-num').value.trim() || '0000000000',
+                accountName: document.getElementById('pay-acc-name').value.trim().toUpperCase() || 'CHUA CAP NHAT',
+                memoPrefix: document.getElementById('pay-memo-prefix').value.trim().toUpperCase() || 'FF',
+                enableVietQR: document.getElementById('pay-enable-vietqr').checked,
+                enableBank: document.getElementById('pay-enable-bank').checked,
+                enableMomo: document.getElementById('pay-enable-momo').checked,
+                momoPhone: document.getElementById('pay-momo-phone').value.trim(),
+                momoName: document.getElementById('pay-momo-name').value.trim().toUpperCase(),
+            };
+            savePayment();
+            renderPaymentMethods();
+            showToast('Đã lưu cấu hình Ngân hàng & VietQR!', 'success');
+        }
+
+        // Shop Settings
+        function populateShopForm() {
+            document.getElementById('set-shop-name').value = state.shop.name;
+            document.getElementById('set-shop-slogan').value = state.shop.slogan;
+            document.getElementById('set-shop-marquee').value = state.shop.marquee;
+            document.getElementById('set-shop-zalo').value = state.shop.zalo;
+            document.getElementById('set-shop-hours').value = state.shop.hours;
+            document.getElementById('set-shop-delivery').value = state.shop.delivery;
+            document.getElementById('set-shop-maintenance').checked = !!state.shop.maintenance;
+        }
+
+        function handleSaveShopSettings(e) {
+            e.preventDefault();
+            state.shop = {
+                name: document.getElementById('set-shop-name').value.trim(),
+                slogan: document.getElementById('set-shop-slogan').value.trim(),
+                marquee: document.getElementById('set-shop-marquee').value.trim(),
+                zalo: document.getElementById('set-shop-zalo').value.trim(),
+                hours: document.getElementById('set-shop-hours').value.trim(),
+                delivery: document.getElementById('set-shop-delivery').value.trim(),
+                maintenance: document.getElementById('set-shop-maintenance').checked,
+            };
+            saveShop();
+            applyShopBranding();
+            showToast('Đã lưu thông tin cửa hàng!', 'success');
+        }
+
+        // Backup & Security
+        async function handleChangeAdminPassword(e) {
+            e.preventDefault();
+            const np = document.getElementById('new-admin-pass').value;
+            if (!state.adminConfig) return;
+            state.adminConfig.passHash = await hashPassword(np);
+            saveAdminConfig();
+            document.getElementById('new-admin-pass').value = '';
+            showToast('Đã đổi mật khẩu Admin thành công!', 'success');
+        }
+
+        function exportBackupJSON() {
+            const payload = { products: state.products, shop: state.shop, payment: state.payment, exportedAt: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `ff-shop-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            showToast('Đã tải file sao lưu JSON.', 'success');
+        }
+
+        function importBackupJSON(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(reader.result);
+                    if (Array.isArray(data.products)) { state.products = data.products; saveProducts(); }
+                    if (data.shop) { state.shop = { ...DEFAULT_SHOP_SETTINGS, ...data.shop }; saveShop(); }
+                    if (data.payment) { state.payment = { ...DEFAULT_PAYMENT_SETTINGS, ...data.payment }; savePayment(); }
+                    applyShopBranding(); renderShopProducts(); renderPaymentMethods();
+                    showToast('Đã khôi phục dữ liệu từ file JSON!', 'success');
+                } catch { showToast('File JSON không hợp lệ.', 'error'); }
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmClearAllOrders() {
+            customConfirm('Xóa toàn bộ đơn test', 'Hành động này sẽ xóa vĩnh viễn toàn bộ danh sách đơn hàng hiện có.', () => {
+                state.orders = []; saveOrders(); renderAdminOrders(); renderAdminOverview();
+                showToast('Đã xóa toàn bộ đơn hàng.', 'info');
+            });
+        }
+
+        // ==================== INIT ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAllData();
+            applyShopBranding();
+            setGameVersion('Free Fire');
+            renderCategoryTabs();
+            renderShopProducts();
+            renderPaymentMethods();
+            updateSummary();
+            switchMainView('shop');
+
+            document.getElementById('input-uid').addEventListener('input', validateUid);
+            document.getElementById('input-server').addEventListener('change', updateSummary);
+        });
+    </script>
+</body>
+</html>
